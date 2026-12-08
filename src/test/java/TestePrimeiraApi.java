@@ -5,7 +5,7 @@ import org.junit.Test;
 public class TestePrimeiraApi {
 
     @Test
-    public void testeComSucessoPrimeiraApi(){
+    public void exercicio01_testeComSucessoPrimeiraApi(){
 
         String url = "http://localhost:8080/api/primeiraApi";
         RestAssured.given()
@@ -19,5 +19,21 @@ public class TestePrimeiraApi {
                 .assertThat()
                 .statusCode(200)
                 .body(Matchers.contains("Retorno da api com sucesso!!!"));
+    }
+    @Test
+    public void exercicio02_TesteQueryParamPrimeiraApi() {
+
+        String url = "http://localhost:8080/api/primeiraApiV1";
+        String textoQueryParam = "QA Academy";
+        RestAssured.given()
+                .queryParam("palavra", textoQueryParam)
+                .log().all()
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body(Matchers.containsString(textoQueryParam));
     }
 }
