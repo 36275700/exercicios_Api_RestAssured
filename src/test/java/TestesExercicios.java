@@ -20,5 +20,22 @@ public class TestesExercicios {
                 .assertThat()
                 .statusCode(200)
                 .body(Matchers.containsString(msgResponseBody));
+
+    }
+    @Test
+    public void exercicio02_CalculaSalario() {
+
+        String pathParamSalario = "5000";
+        String url = "http://localhost:8080/exercicios/calculaSalario/" + pathParamSalario;
+
+        RestAssured.given()
+                .log().all()
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body(Matchers.containsString("Salario liquido = 3794.3599999999997"));
     }
 }
