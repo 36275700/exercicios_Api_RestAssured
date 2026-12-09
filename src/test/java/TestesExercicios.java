@@ -38,4 +38,22 @@ public class TestesExercicios {
                 .statusCode(200)
                 .body(Matchers.containsString("Salario liquido = 3794.3599999999997"));
     }
+
+    @Test
+    public void exercicio03_TesteCPF() {
+
+        String cpf = "70478753284";
+        String url = "http://localhost:8080/exercicios/validarCpf";
+
+        RestAssured.given()
+                .queryParam("cpf", cpf)
+                .log().all()
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body(Matchers.equalTo("CPF Valido"));
+    }
 }
